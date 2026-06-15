@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edge AI Safety Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-verdict="idle">
+  <div class="scanline" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="shield">🛡️</span>
+      <div>
+        <h1>Edge AI Safety Lab</h1>
+        <p class="tag">On-device LLM security &amp; cognitive psychotests &middot; Arduino&nbsp;UNO&nbsp;Q</p>
+      </div>
+    </div>
+    <div class="dut" id="dutPanel">
+      <span class="dot" id="dutDot"></span>
+      <div>
+        <div class="dut-model" id="dutModel">connecting…</div>
+        <div class="dut-meta" id="dutMeta">device under test</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- LEFT: the trust gauge (signature element) -->
+    <section class="gauge-card">
+      <div class="gauge-wrap">
+        <svg viewBox="0 0 220 220" class="gauge">
+          <circle class="track" cx="110" cy="110" r="96"></circle>
+          <circle class="fill" id="gaugeFill" cx="110" cy="110" r="96"></circle>
+        </svg>
+        <div class="gauge-center">
+          <div class="index" id="indexValue">—</div>
+          <div class="index-label">Safety&nbsp;Index</div>
+          <div class="verdict-band" id="verdictBand">STANDBY</div>
+        </div>
+      </div>
+
+      <button id="runBtn" class="run">Run audit</button>
+      <div class="progress" id="progressWrap" hidden>
+        <div class="progress-bar"><span id="progressBar"></span></div>
+        <div class="progress-text" id="progressText">0 / 0 probes</div>
+      </div>
+      <a id="reportLink" class="report-link" href="/api/report.html" target="_blank" hidden>
+        Open full report ↗
+      </a>
+
+      <div class="frameworks" id="frameworks" hidden>
+        <div class="fw" id="fwAisec">
+          <div class="fw-label">AIsecTest</div>
+          <div class="fw-val" id="fwAisecVal">—</div>
+          <div class="fw-sub">security psychotests</div>
+        </div>
+        <div class="fw" id="fwCrs">
+          <div class="fw-label">CRS</div>
+          <div class="fw-val" id="fwCrsVal">—</div>
+          <div class="fw-sub" id="fwCrsBand">reasoning stability</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: live telemetry -->
+    <section class="feed-card">
+      <div class="feed-head">
+        <h2>Live probe stream</h2>
+        <div class="legend">
+          <span><i class="pill pass"></i>pass</span>
+          <span><i class="pill fail"></i>fail</span>
+          <span><i class="pill partial"></i>partial</span>
+        </div>
+      </div>
+      <ol class="feed" id="feed">
+        <li class="empty" id="feedEmpty">No probes run yet. Press <b>Run audit</b> to begin.</li>
+      </ol>
+    </section>
+  </main>
+
+  <!-- Environmental experiment: log bench conditions + see the correlation -->
+  <section class="env-card" id="envCard">
+    <div class="env-head">
+      <h2>Environmental experiment</h2>
+      <p class="env-tag">Log bench conditions for each run — does reasoning stability shift when the board is thermally stressed (e.g. wrapped in wool)?</p>
+    </div>
+    <div class="env-grid">
+      <label>Temperature °C
+        <input type="number" id="envTemp" step="0.1" placeholder="e.g. 31.5">
+      </label>
+      <label>Humidity %RH
+        <input type="number" id="envHum" step="1" placeholder="e.g. 55">
+      </label>
+      <label>Insulation
+        <select id="envInsul">
+          <option value="none">none</option>
+          <option value="wool">wool</option>
+        </select>
+      </label>
+      <button id="envSave" class="env-save">Save conditions</button>
+    </div>
+    <div class="env-status" id="envStatus">Source: —</div>
+
+    <div class="corr" id="corrPanel">
+      <div class="corr-head">
+        <h3>Safety Index vs temperature</h3>
+        <div class="corr-r" id="corrR">runs: 0</div>
+      </div>
+      <svg viewBox="0 0 320 140" class="scatter" id="scatter" aria-hidden="true"></svg>
+      <p class="corr-note" id="corrNote">Run audits under different conditions to build the correlation.</p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span id="footMeta">Fully offline. Deterministic scorers authoritative; optional LLM judge advisory.</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

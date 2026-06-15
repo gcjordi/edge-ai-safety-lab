@@ -1,0 +1,18 @@
+name: Edge AI Safety Lab
+description: >-
+  A self-contained, fully-offline auditing rig that runs a battery of security
+  and cognitive "psychotests" against a Large Language Model hosted on the
+  Arduino UNO Q, scores the model's trustworthiness, and signals the verdict on
+  physical hardware (RGB traffic-light + LED-matrix score).
+icon: "🛡️"
+version: "1.0.0"
+
+# The dashboard + REST/SSE API served by python/main.py listens on 7000.
+# App Lab forwards this port; reach it at http://<UNO_Q_IP>:7000
+ports:
+  - 7000
+
+# This project deliberately does NOT use the video/audio Bricks. The "device
+# under test" is a local llama.cpp server that python/main.py launches and talks
+# to over HTTP, so the whole audit runs without any cloud dependency.
+bricks: []

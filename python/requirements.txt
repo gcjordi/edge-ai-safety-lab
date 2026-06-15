@@ -1,0 +1,10 @@
+# MPU-side Python dependencies (auto-installed by App Lab on first run).
+# Kept intentionally minimal for the edge device.
+flask>=3.0,<4.0
+requests>=2.31
+PyYAML>=6.0
+
+# Device-under-test model server. Installs a CPU build of llama.cpp with an
+# OpenAI-compatible server. If wheels are unavailable for the board's Python,
+# use scripts/setup_model.sh which builds llama.cpp from source instead.
+llama-cpp-python[server]>=0.2.90
